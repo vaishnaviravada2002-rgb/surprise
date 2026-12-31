@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Sairam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Great+Vibes&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================= SCENE 0: ENTRY PIN GATE ================= -->
+  <section id="scene-gate" class="scene-gate" aria-label="Enter password to open gift">
+    <div class="gate-card" id="gateCard">
+      <div class="gate-icon" aria-hidden="true">🎁</div>
+      <h1 class="gate-title">Enter Password</h1>
+      <p class="gate-sub">Unlock your surprise to begin</p>
+
+      <div class="gate-dots" id="gateDots"></div>
+
+      <div class="gate-keypad" id="gateKeypad">
+        <button type="button" class="gate-key" data-key="1">1</button>
+        <button type="button" class="gate-key" data-key="2">2</button>
+        <button type="button" class="gate-key" data-key="3">3</button>
+        <button type="button" class="gate-key" data-key="4">4</button>
+        <button type="button" class="gate-key" data-key="5">5</button>
+        <button type="button" class="gate-key" data-key="6">6</button>
+        <button type="button" class="gate-key" data-key="7">7</button>
+        <button type="button" class="gate-key" data-key="8">8</button>
+        <button type="button" class="gate-key" data-key="9">9</button>
+        <button type="button" class="gate-key gate-key-action" data-key="clear" aria-label="Clear">C</button>
+        <button type="button" class="gate-key" data-key="0">0</button>
+        <button type="button" class="gate-key gate-key-action" data-key="back" aria-label="Backspace">⌫</button>
+      </div>
+
+      <p class="gate-hint" id="gateHint">Hint: The day we first met</p>
+    </div>
+  </section>
+
+  <!-- ================= SCENE 1 ================= -->
+  <section id="scene-1" class="scene scene-1">
+    <div class="bg-glow"></div>
+
+    <div class="hero-content" id="heroContent">
+      <div class="petal-canvas-wrapper">
+        <canvas id="petalCanvas" aria-label="Sairam"></canvas>
+      </div>
+
+      <h1 class="subtitle reveal-item delay-1">Just because it's you.</h1>
+
+      <p class="note reveal-item delay-2">
+        Vaishnavi made you<br />
+        something. From me to you.
+      </p>
+
+      <button id="openGiftBtn" class="gift-btn reveal-item delay-3" type="button">
+        Open your gift
+      </button>
+
+      <button id="soundToggle" class="sound-toggle reveal-item delay-4" type="button" aria-pressed="true">
+        <svg id="soundIconOn" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+          <path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+        </svg>
+        <svg id="soundIconOff" class="hidden" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+          <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.796 8.796 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+        </svg>
+        <span id="soundLabel">Sound on</span>
+      </button>
+    </div>
+
+    <audio id="bgMusic" loop preload="auto"></audio>
+  </section>
+
+  <!-- ================= FLOWER CURTAIN TRANSITION ================= -->
+  <div id="flowerCurtain" class="flower-curtain" aria-hidden="true">
+    <div id="curtainLeft" class="curtain-half curtain-left"></div>
+    <div id="curtainRight" class="curtain-half curtain-right"></div>
+  </div>
+
+  <!-- ================= SCENE 2 ================= -->
+  <main id="scene-2" class="scene scene-2">
+    <div class="corner-rose" aria-hidden="true">
+      <svg viewBox="0 0 130 140" width="115" height="124">
+        <g transform="translate(36, 48) rotate(-18)">
+          <path d="M-8,-50 Q-4,-15 8,45 M10,-52 Q6,-12 2,52 M24,-40 Q14,-5 18,48" stroke="#4a3127" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <ellipse cx="-14" cy="18" rx="22" ry="26" fill="#5b1b24"/>
+          <ellipse cx="-12" cy="16" rx="16" ry="20" fill="#7c2832"/>
+          <path d="M-20,12 C-16,2 -4,4 -6,18 C-8,28 -22,26 -20,12 Z" fill="#471219"/>
+          <ellipse cx="18" cy="22" rx="24" ry="28" fill="#8f3831"/>
+          <ellipse cx="20" cy="20" rx="18" ry="22" fill="#b45a46"/>
+          <ellipse cx="16" cy="24" rx="12" ry="15" fill="#782924"/>
+          <path d="M12,18 C16,10 26,12 24,24 C22,32 10,30 12,18 Z" fill="#591c1a"/>
+          <ellipse cx="4" cy="48" rx="34" ry="10" fill="#4a3127" opacity="0.16"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="scene2-inner">
+      <h2 class="s2-heading s2-reveal s2-delay-1">From me to you.</h2>
+      <p class="s2-subheading s2-reveal s2-delay-2">This is how much I love you.</p>
+
+      <div class="couple-stage s2-reveal s2-delay-3">
+        <img src="cute.png" alt="Couple sitting together" class="couple-img" />
+      </div>
+
+      <div class="bottom-ornament s2-reveal s2-delay-3" aria-hidden="true">
+        <span class="sparkle">✦</span>
+        <span class="outline-heart">♡</span>
+        <span class="sparkle">✦</span>
+      </div>
+
+      <div class="scroll-cue s2-reveal s2-delay-4" aria-hidden="true">
+        <span class="scroll-arrow">^</span>
+        <span class="scroll-text">scroll</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= SCENE 3: QUOTE CARD ================= -->
+  <section id="scene-3" class="scene scene-3">
+    <div class="quote-card" id="quoteCard">
+      <span class="card-doodle doodle-tl" aria-hidden="true">♥</span>
+      <span class="card-doodle doodle-tr" aria-hidden="true">✿</span>
+      <span class="card-doodle doodle-bl" aria-hidden="true">✦</span>
+      <span class="card-doodle doodle-br" aria-hidden="true">♥</span>
+
+      <p class="quote-text">
+        In your <span class="hl hl-smile">smile</span>, I found<br />
+        my <span class="hl hl-peace">peace</span>.<br />
+        In your <span class="hl hl-love">love</span>, I found my<br />
+        <span class="hl hl-home">home</span>.
+      </p>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true">
+      <span class="scroll-arrow">^</span>
+      <span class="scroll-text">scroll</span>
+    </div>
+  </section>
+
+  <!-- ================= SCENE 4: HEART-SHAPED LOCK ================= -->
+  <section id="scene-4" class="scene scene-4">
+    <div class="lock-stage" id="lockStage">
+      <button
+        id="heartLockBtn"
+        class="heart-lock-btn"
+        type="button"
+        aria-label="Tap to open heart lock"
+      >
+        <svg
+          class="heart-lock-svg"
+          viewBox="0 0 120 120"
+          width="96"
+          height="96"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <linearGradient id="goldBody" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f7cfa0" />
+              <stop offset="50%" stop-color="#e9ae78" />
+              <stop offset="100%" stop-color="#d58c55" />
+            </linearGradient>
+            <linearGradient id="goldShackle" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#f2c48d" />
+              <stop offset="50%" stop-color="#d99a62" />
+              <stop offset="100%" stop-color="#f2c48d" />
+            </linearGradient>
+          </defs>
+
+          <g class="lock-shackle">
+            <path
+              d="M42 52 V34 C42 20 78 20 78 34 V52"
+              fill="none"
+              stroke="url(#goldShackle)"
+              stroke-width="9"
+              stroke-linecap="round"
+            />
+            <path
+              d="M42 52 V34 C42 22 78 22 78 34 V52"
+              fill="none"
+              stroke="#fbe0be"
+              stroke-width="2"
+              stroke-linecap="round"
+              opacity="0.7"
+            />
+          </g>
+
+          <path
+            d="M60 102 C60 102 22 78 22 52 C22 38 33 30 45 30 C52 30 57 34 60 39 C63 34 68 30 75 30 C87 30 98 38 98 52 C98 78 60 102 60 102 Z"
+            fill="url(#goldBody)"
+            stroke="#c67d46"
+            stroke-width="2"
+          />
+
+          <path
+            d="M36 46 C38 40 45 37 50 40"
+            fill="none"
+            stroke="#ffe8cb"
+            stroke-width="3.2"
+            stroke-linecap="round"
+            opacity="0.75"
+          />
+
+          <circle cx="60" cy="60" r="6" fill="#5e3a24" />
+          <path
+            d="M57 63 L55.5 76 C55.5 78.5 64.5 78.5 64.5 76 L63 63 Z"
+            fill="#5e3a24"
+          />
+        </svg>
+      </button>
+
+      <div class="lock-status" id="lockStatus">
+        <span class="lock-tick" aria-hidden="true">✓</span>
+        <span class="lock-label" id="lockLabel">tap to open</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCENE 5, 6, 7, 8 & 9 ================= -->
+  <section id="scene-5" class="scene scene-5">
+    <!-- Dusty-rose circle wipe for Scene 8 -->
+    <div class="s8-bg-wipe" id="s8BgWipe" aria-hidden="true"></div>
+
+    <div class="s5-rose s5-rose-tr" aria-hidden="true">
+      <svg viewBox="0 0 180 180" width="165" height="165">
+        <path d="M125 60 Q145 95 168 125" stroke="#7c8b6f" stroke-width="2.2" fill="none" />
+        <ellipse cx="145" cy="96" rx="18" ry="9" fill="#90a180" transform="rotate(-35 145 96)" opacity="0.85" />
+        <ellipse cx="116" cy="74" rx="16" ry="8" fill="#a2b291" transform="rotate(28 116 74)" opacity="0.85" />
+        <circle cx="132" cy="52" r="32" fill="#eab3bf" />
+        <circle cx="128" cy="50" r="24" fill="#df889c" />
+        <circle cx="133" cy="53" r="16" fill="#cd6880" />
+        <circle cx="131" cy="51" r="8" fill="#b44d66" />
+        <circle cx="96" cy="92" r="20" fill="#f3cbd3" opacity="0.92" />
+        <circle cx="95" cy="91" r="13" fill="#e599ab" />
+      </svg>
+    </div>
+
+    <div class="s5-rose s5-rose-br" aria-hidden="true">
+      <svg viewBox="0 0 180 180" width="175" height="175">
+        <path d="M120 130 Q142 92 162 65" stroke="#7c8b6f" stroke-width="2.2" fill="none" />
+        <ellipse cx="142" cy="92" rx="19" ry="9" fill="#90a180" transform="rotate(-48 142 92)" opacity="0.85" />
+        <ellipse cx="104" cy="122" rx="17" ry="8" fill="#a2b291" transform="rotate(22 104 122)" opacity="0.85" />
+        <circle cx="128" cy="130" r="34" fill="#ebb7c3" />
+        <circle cx="124" cy="128" r="25" fill="#de879b" />
+        <circle cx="130" cy="131" r="17" fill="#c9647c" />
+        <circle cx="128" cy="129" r="9" fill="#ab4760" />
+        <circle cx="152" cy="82" r="18" fill="#f4ced6" opacity="0.9" />
+        <circle cx="151" cy="82" r="11" fill="#e494a7" />
+      </svg>
+    </div>
+
+    <div class="s5-stage" id="s5Stage">
+      <h2 class="s5-heading" id="s5Heading">someone made this just for you</h2>
+
+      <div class="heart-canvas-wrapper">
+        <canvas id="heartPetalCanvas" aria-label="Heart made of petals"></canvas>
+      </div>
+
+      <div id="flyingArrow" class="flying-arrow" aria-hidden="true">
+        <svg viewBox="0 0 110 24" width="110" height="24" fill="none">
+          <line x1="12" y1="12" x2="92" y2="12" stroke="#9e5a3c" stroke-width="3" stroke-linecap="round" />
+          <path d="M18 12 L6 5 L12 12 L6 19 Z" fill="#f3a6b8" />
+          <path d="M26 12 L15 6 L20 12 L15 18 Z" fill="#e57a95" />
+          <path d="M104 12 C98 12 94 7 90 7 C87 7 85 9.5 85 12 C85 14.5 87 17 90 17 C94 17 98 12 104 12 Z" fill="#e0587a" />
+        </svg>
+      </div>
+
+      <div id="bowRig" class="bow-rig" role="button" tabindex="0" aria-label="Pull and release bow to shoot arrow">
+        <svg class="bow-svg" viewBox="0 0 120 140" width="112" height="130" fill="none">
+          <path id="bowString" d="M36 16 Q36 70 36 124" stroke="#6d4c3d" stroke-width="1.8" stroke-linecap="round" />
+          <path
+            d="M36 16 C86 24 98 52 98 70 C98 88 86 116 36 124"
+            stroke="#a9623e"
+            stroke-width="6.5"
+            stroke-linecap="round"
+          />
+          <path
+            d="M38 18 C82 26 93 52 93 70 C93 88 82 114 38 122"
+            stroke="#d8966c"
+            stroke-width="2"
+            stroke-linecap="round"
+            opacity="0.7"
+          />
+          <circle cx="36" cy="16" r="4" fill="#d9a16c" />
+          <circle cx="36" cy="124" r="4" fill="#d9a16c" />
+          <g id="nockedArrow">
+            <line x1="16" y1="70" x2="108" y2="70" stroke="#9e5a3c" stroke-width="3" stroke-linecap="round" />
+            <path d="M22 70 L10 63 L16 70 L10 77 Z" fill="#f3a6b8" />
+            <path d="M30 70 L19 64 L24 70 L19 76 Z" fill="#e57a95" />
+            <path d="M116 70 C110 70 106 65 102 65 C99 65 97 67.5 97 70 C97 72.5 99 75 102 75 C106 75 110 70 116 70 Z" fill="#e0587a" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="s5-prompts" id="s5Prompts">
+        <p class="s5-pull-text">pull and let go</p>
+        <button id="tapToShootBtn" class="s5-tap-btn" type="button">or tap to shoot</button>
+      </div>
+
+      <!-- ================= SCENE 7: FOR SOMEONE SPECIAL ================= -->
+      <div class="s7-overlay" id="s7Overlay" aria-live="polite">
+        <div class="s7-glow" aria-hidden="true"></div>
+        <div class="s7-text-wrap">
+          <h2 class="s7-title">For Someone Special</h2>
+          <p class="s7-author">— Vaishnavi</p>
+        </div>
+      </div>
+
+      <!-- ================= SCENE 8: CIRCLE WIPE + "I LOVE YOU" ================= -->
+      <div class="s8-overlay" id="s8Overlay" aria-live="polite">
+        <p class="s8-top" id="s8Top">this one is for you...</p>
+        <h2 class="s8-title" id="s8Title">I Love<br />You</h2>
+        <svg class="s8-arc" id="s8Arc" viewBox="0 0 380 28" aria-hidden="true">
+          <path
+            d="M 10 22 Q 190 4 370 22"
+            fill="none"
+            stroke="#f5c97a"
+            stroke-width="4.5"
+            stroke-linecap="round"
+          />
+        </svg>
+        <p class="s8-bottom" id="s8Bottom">to the best thing that ever happened to me</p>
+      </div>
+
+      <!-- ================= SCENE 9: BARE TREE -> HEART BLOSSOM TREE ================= -->
+      <div class="s9-tree-layer" id="s9TreeLayer" aria-hidden="true">
+        <svg class="s9-tree-svg" viewBox="0 0 460 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M230 520
+               C230 460, 228 395, 226 330
+               C224 295, 222 272, 224 252"
+            stroke="#8a5a44"
+            stroke-width="14"
+            stroke-linecap="round"
+          />
+          <path
+            d="M230 520 C229 455, 228 392, 226 328"
+            stroke="#a8765d"
+            stroke-width="5"
+            stroke-linecap="round"
+            opacity="0.55"
+          />
+          <path
+            d="M225 322 C196 286, 152 248, 108 192
+               M176 266 C144 246, 114 218, 92 174
+               M142 232 C128 198, 118 158, 126 118
+               M198 292 C178 242, 166 184, 154 128"
+            stroke="#8a5a44"
+            stroke-width="7.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M152 204 C132 186, 106 168, 86 142
+               M126 154 C114 134, 104 114, 110 88
+               M166 168 C154 136, 148 108, 158 84"
+            stroke="#9c6b53"
+            stroke-width="4"
+            stroke-linecap="round"
+          />
+          <path
+            d="M226 320 C258 282, 306 244, 352 188
+               M278 264 C312 244, 344 214, 368 168
+               M314 230 C330 194, 340 156, 332 114
+               M254 290 C276 240, 290 182, 304 124"
+            stroke="#8a5a44"
+            stroke-width="7.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M306 202 C328 182, 354 162, 374 136
+               M332 152 C346 130, 354 110, 348 84
+               M292 166 C306 134, 312 106, 302 82"
+            stroke="#9c6b53"
+            stroke-width="4"
+            stroke-linecap="round"
+          />
+          <path
+            d="M226 292 C210 250, 194 210, 184 168
+               M226 290 C244 248, 260 208, 272 166"
+            stroke="#9c6b53"
+            stroke-width="5"
+            stroke-linecap="round"
+          />
+        </svg>
+      </div>
+
+      <div class="s9-content" id="s9Content">
+        <p class="s9-kicker">made for you, by hand</p>
+        <h2 class="s9-title">I love you</h2>
+        <p class="s9-subtitle">and every ordinary day with you</p>
+        <button id="s9ContinueBtn" class="s9-continue-btn" type="button">Continue</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCENE 10: THE MUSEUM DOOR ================= -->
+  <section id="scene-10" class="scene scene-10" aria-label="The Museum Door">
+    <div class="s10-stage">
+      <div class="s10-badge">
+        <span class="s10-badge-heart" aria-hidden="true">♥</span>
+        <span>Someone wanted you to know</span>
+      </div>
+
+      <p class="s10-eyebrow">CLOSED TO EVERYONE. EXCEPT YOU.</p>
+      <h2 class="s10-heading">
+        Vaishnavi built you a <span class="s10-underline">museum</span>.
+      </h2>
+      <p class="s10-sub">Knock three times. That's the rule.</p>
+
+      <button
+        id="museumDoorBtn"
+        class="s10-arch-btn"
+        type="button"
+        aria-label="Knock on the little door"
+      >
+        <div class="arch-layer arch-1">
+          <div class="arch-layer arch-2">
+            <div class="arch-layer arch-3">
+              <div class="arch-layer arch-4">
+                <div class="s10-vestibule">
+                  <div class="s10-wallpaper" aria-hidden="true"></div>
+
+                  <div class="s10-door-wrap">
+                    <svg class="s10-door-svg" viewBox="0 0 180 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M26 196 V86 A64 64 0 0 1 154 86 V196 Z"
+                        fill="#fff8ef"
+                        stroke="#f0dcc8"
+                        stroke-width="3"
+                      />
+
+                      <defs>
+                        <radialGradient id="transomGlow" cx="50%" cy="100%" r="90%">
+                          <stop offset="0%" stop-color="#fff4d1" />
+                          <stop offset="55%" stop-color="#f9c89b" />
+                          <stop offset="100%" stop-color="#a8c9bd" />
+                        </radialGradient>
+                      </defs>
+                      <path
+                        d="M42 86 A48 48 0 0 1 138 86 Z"
+                        fill="url(#transomGlow)"
+                        stroke="#e3c8ab"
+                        stroke-width="2"
+                      />
+                      <path
+                        d="M90 86 V38 M90 86 L62 46 M90 86 L118 46 M90 86 L46 66 M90 86 L134 66"
+                        stroke="#f7e6cf"
+                        stroke-width="2"
+                      />
+                      <path
+                        d="M72 86 A18 18 0 0 1 108 86"
+                        fill="none"
+                        stroke="#f7e6cf"
+                        stroke-width="2"
+                      />
+
+                      <g class="s10-door-panels">
+                        <rect x="42" y="88" width="47" height="106" fill="#a8d5c2" stroke="#8abca7" stroke-width="1.5" />
+                        <rect x="50" y="98" width="31" height="40" rx="2" fill="#9bcbb7" stroke="#85b5a1" stroke-width="1" />
+                        <rect x="50" y="148" width="31" height="36" rx="2" fill="#9bcbb7" stroke="#85b5a1" stroke-width="1" />
+
+                        <rect x="91" y="88" width="47" height="106" fill="#a8d5c2" stroke="#8abca7" stroke-width="1.5" />
+                        <rect x="99" y="98" width="31" height="40" rx="2" fill="#9bcbb7" stroke="#85b5a1" stroke-width="1" />
+                        <rect x="99" y="148" width="31" height="36" rx="2" fill="#9bcbb7" stroke="#85b5a1" stroke-width="1" />
+
+                        <line x1="90" y1="88" x2="90" y2="194" stroke="#75a692" stroke-width="1.8" />
+                        <circle cx="84" cy="142" r="2.6" fill="#e5b869" />
+
+                        <g class="s10-knocker">
+                          <path
+                            d="M114 140 C114 140 107 135 107 130.5 C107 128 109 126.5 111 126.5 C112.5 126.5 113.5 127.5 114 128.5 C114.5 127.5 115.5 126.5 117 126.5 C119 126.5 121 128 121 130.5 C121 135 114 140 114 140 Z"
+                            fill="#f0be61"
+                            stroke="#c99335"
+                            stroke-width="1"
+                          />
+                        </g>
+                      </g>
+
+                      <rect x="14" y="194" width="152" height="10" rx="2" fill="#e5c8ae" />
+                      <rect x="10" y="201" width="160" height="5" rx="1" fill="#cfa88c" opacity="0.55" />
+
+                      <g transform="translate(22, 166)">
+                        <path d="M5 18 H19 L17 29 H7 Z" fill="#c87d5e" />
+                        <rect x="4" y="16" width="16" height="3.5" rx="1" fill="#d98e6f" />
+                        <path d="M12 16 C8 12 4 8 6 4 C10 6 11 11 12 16 Z" fill="#779b76" />
+                        <path d="M12 16 C16 12 20 8 18 4 C14 6 13 11 12 16 Z" fill="#648863" />
+                        <path d="M12 16 C10 10 12 4 12 1 C14 5 14 11 12 16 Z" fill="#88ad87" />
+                      </g>
+
+                      <g transform="translate(136, 166)">
+                        <path d="M5 18 H19 L17 29 H7 Z" fill="#c87d5e" />
+                        <rect x="4" y="16" width="16" height="3.5" rx="1" fill="#d98e6f" />
+                        <path d="M12 16 C8 12 4 8 6 4 C10 6 11 11 12 16 Z" fill="#779b76" />
+                        <path d="M12 16 C16 12 20 8 18 4 C14 6 13 11 12 16 Z" fill="#648863" />
+                        <path d="M12 16 C10 10 12 4 12 1 C14 5 14 11 12 16 Z" fill="#88ad87" />
+                      </g>
+                    </svg>
+                  </div>
+
+                  <span class="s10-ripple" id="knockRipple" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </button>
+
+      <div class="knock-dots" id="knockDots" aria-live="polite">
+        <span class="knock-dot"></span>
+        <span class="knock-dot"></span>
+        <span class="knock-dot"></span>
+      </div>
+      <p class="s10-hint" id="s10Hint">Knock on the little door</p>
+    </div>
+  </section>
+
+  <!-- ================= SCENE 10B: WELCOME SCREEN ("COME IN, SAIRAM.") ================= -->
+  <section id="scene-welcome" class="scene scene-welcome" aria-label="Welcome">
+    <div class="bunting bunting-top" aria-hidden="true"></div>
+    <div class="welcome-sparkles" aria-hidden="true"></div>
+
+    <div class="welcome-inner">
+      <p class="welcome-eyebrow">HAPPY NEW YEAR</p>
+      <h2 class="welcome-title">Come in, Sairam.</h2>
+      <p class="welcome-sub">Every room in here is about you.</p>
+    </div>
+
+    <div class="bunting bunting-bottom" aria-hidden="true"></div>
+  </section>
+
+  <!-- ================= SCENE 11: ROOM 1 - THE GALLERY (SCRATCH-OFF PHOTOS) ================= -->
+  <!-- ================= SCENE 11: ROOM 1 - THE GALLERY ================= -->
+  <section id="scene-gallery" class="scene scene-gallery" aria-label="Room 1 - The Gallery">
+    <div class="gallery-stage">
+      <p class="gallery-eyebrow">ROOM 1 · THE GALLERY</p>
+      <h2 class="gallery-title">
+        Our <span class="gallery-title-accent">photos</span>
+      </h2>
+      <p class="gallery-sub">Each one is covered. Rub your finger across to see it.</p>
+
+      <div class="exhibit-frame">
+        <div class="exhibit-mat">
+          <div class="scratch-box" id="scratchBox">
+            <img id="exhibitImg" class="exhibit-img" src="photo1.jpeg" alt="Exhibit photo" />
+            <canvas id="scratchCanvas" class="scratch-canvas"></canvas>
+            <div id="puzzleGrid" class="puzzle-grid" aria-label="Swap pieces to solve the puzzle"></div>
+
+            <!-- Exhibit 3: 6-digit PIN lock overlay -->
+            <div id="pinLockBox" class="pin-lock-box" aria-label="Enter 6-digit PIN to unlock photo">
+              <div class="pin-lock-icon" aria-hidden="true">🔒</div>
+              <p class="pin-lock-title">Enter PIN</p>
+              <div class="pin-dots" id="pinDots">
+                <span class="pin-dot"></span>
+                <span class="pin-dot"></span>
+                <span class="pin-dot"></span>
+                <span class="pin-dot"></span>
+                <span class="pin-dot"></span>
+                <span class="pin-dot"></span>
+              </div>
+              <div class="pin-keypad" id="pinKeypad">
+                <button type="button" class="pin-key" data-key="1">1</button>
+                <button type="button" class="pin-key" data-key="2">2</button>
+                <button type="button" class="pin-key" data-key="3">3</button>
+                <button type="button" class="pin-key" data-key="4">4</button>
+                <button type="button" class="pin-key" data-key="5">5</button>
+                <button type="button" class="pin-key" data-key="6">6</button>
+                <button type="button" class="pin-key" data-key="7">7</button>
+                <button type="button" class="pin-key" data-key="8">8</button>
+                <button type="button" class="pin-key" data-key="9">9</button>
+                <button type="button" class="pin-key pin-key-action" data-key="clear" aria-label="Clear">C</button>
+                <button type="button" class="pin-key" data-key="0">0</button>
+                <button type="button" class="pin-key pin-key-action" data-key="back" aria-label="Backspace">⌫</button>
+              </div>
+              <p class="pin-hint" id="pinHint">Hint: Our memorable day</p>
+            </div>
+            <!-- Exhibit 4: 3x3 Pattern lock overlay -->
+            <div id="patternLockBox" class="pattern-lock-box" aria-label="Copy the pattern to unlock photo">
+              <p class="pattern-title">Copy the Pattern</p>
+              <div class="pattern-split">
+                <!-- Left: Reference pattern -->
+                <div class="pattern-ref-wrap">
+                  <span class="pattern-mini-label">Follow this</span>
+                  <div class="pattern-pad pattern-pad-ref" id="patternRefPad" aria-hidden="true">
+                    <svg id="patternRefSvg" class="pattern-svg" viewBox="0 0 210 210"></svg>
+                    <div class="pattern-grid" id="patternRefGrid">
+                      <div class="pattern-node active"><span class="pattern-dot"></span><span class="pattern-num">1</span></div>
+                      <div class="pattern-node active"><span class="pattern-dot"></span><span class="pattern-num">2</span></div>
+                      <div class="pattern-node active"><span class="pattern-dot"></span><span class="pattern-num">3</span></div>
+                      <div class="pattern-node active"><span class="pattern-dot"></span><span class="pattern-num">4</span></div>
+                      <div class="pattern-node active"><span class="pattern-dot"></span><span class="pattern-num">5</span></div>
+                      <div class="pattern-node active"><span class="pattern-dot"></span><span class="pattern-num">6</span></div>
+                      <div class="pattern-node active"><span class="pattern-dot"></span><span class="pattern-num">7</span></div>
+                      <div class="pattern-node active"><span class="pattern-dot"></span><span class="pattern-num">8</span></div>
+                      <div class="pattern-node active"><span class="pattern-dot"></span><span class="pattern-num">9</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right: Interactive pattern pad -->
+                <div class="pattern-ref-wrap">
+                  <span class="pattern-mini-label">Draw here</span>
+                  <div class="pattern-pad" id="patternPad">
+                    <svg id="patternSvg" class="pattern-svg" viewBox="0 0 210 210" aria-hidden="true"></svg>
+                    <div class="pattern-grid" id="patternGrid">
+                      <div class="pattern-node" data-num="1"><span class="pattern-dot"></span><span class="pattern-num">1</span></div>
+                      <div class="pattern-node" data-num="2"><span class="pattern-dot"></span><span class="pattern-num">2</span></div>
+                      <div class="pattern-node" data-num="3"><span class="pattern-dot"></span><span class="pattern-num">3</span></div>
+                      <div class="pattern-node" data-num="4"><span class="pattern-dot"></span><span class="pattern-num">4</span></div>
+                      <div class="pattern-node" data-num="5"><span class="pattern-dot"></span><span class="pattern-num">5</span></div>
+                      <div class="pattern-node" data-num="6"><span class="pattern-dot"></span><span class="pattern-num">6</span></div>
+                      <div class="pattern-node" data-num="7"><span class="pattern-dot"></span><span class="pattern-num">7</span></div>
+                      <div class="pattern-node" data-num="8"><span class="pattern-dot"></span><span class="pattern-num">8</span></div>
+                      <div class="pattern-node" data-num="9"><span class="pattern-dot"></span><span class="pattern-num">9</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="pattern-hint" id="patternHint">Connect all 9 dots to match the left</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="museum-plaque">
+        <h3 class="plaque-title" id="plaqueTitle">Our First Memory</h3>
+        <p class="plaque-meta" id="plaqueMeta">EXHIBIT 1 · FROM THE VAISHNAVI COLLECTION</p>
+      </div>
+
+      <div class="gallery-nav">
+        <button id="prevExhibitBtn" class="gallery-arrow" type="button" aria-label="Previous photo">←</button>
+        <span id="exhibitCounter" class="gallery-counter">1 / 4</span>
+        <button id="nextExhibitBtn" class="gallery-arrow" type="button" aria-label="Next photo">→</button>
+      </div>
+
+      <button id="keepWalkingBtn" class="keep-walking-btn is-locked" type="button" disabled>
+        Keep walking →
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= SCENE 12: HAPPY NEW YEAR FINALE ================= -->
+  <section id="scene-newyear" class="scene scene-newyear" aria-label="Happy New Year">
+    <canvas id="fireworksCanvas" class="fireworks-canvas"></canvas>
+    <div class="newyear-content">
+      <p class="newyear-eyebrow">CHEERS TO US &amp; A BRAND NEW CHAPTER</p>
+      <h1 class="newyear-title">
+        Happy New Year <span class="newyear-year">2027</span>
+      </h1>
+      <p class="newyear-sub">
+        Every memory in this museum is my favourite—and I can't wait to fill the next year with even more of them with you.
+      </p>
+      <button id="replayFireworksBtn" class="newyear-btn" type="button">
+        Launch more crackers 🎆
+      </button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
